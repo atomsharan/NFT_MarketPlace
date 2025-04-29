@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ token.name }} - NFC Marketplace{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <img src="{{ token.image.url }}" class="img-fluid rounded" alt="{{ token.name }}">
+    </div>
+    <div class="col-md-6">
+        <h1>{{ token.name }}</h1>
+        <p class="lead">{{ token.description }}</p>
+        <div class="d-flex mb-3">
+            <span class="badge bg-info me-2">{{ token.get_category_display }}</span>
+            <small class="text-muted">Created by {{ token.seller.username }} on {{ token.created_at|date:"F d, Y" }}</small>
+        </div>
+        <h2 class="text-primary">${{ token.price }}</h2>
+        
+        {% if token.is_available %}
+            {% if user.is_authenticated %}
+                {% if user != token.seller %}
+                    <div class="my-4">
+                        <form method="post" action="{% url 'token_purchase' token.pk %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-lg btn-success" onclick="return confirm('Are you sure you want to purchase this token for ${{ token.price }}?')">Purchase Now</button>
+                        </form>
+                    </div>
+                    <div class="alert alert-info">
+                        <p class="mb-0">Your wallet balance: <strong>${{ user.profile.wallet_balance }}</strong></p>
+                        {% if user.profile.wallet_balance < token.price %}
+                            <p class="text-danger mb-0">Insufficient funds! <a href="{% url 'wallet' %}">Add funds</a> to purchase.</p>
+                        {% endif %}
+                    </div>
+                {% else %}
+                    <div class="alert alert-warning">
+                        <p class="mb-0">You are the owner of this token.</p>
+                    </div>
+                {% endif %}
+            {% else %}
+                <div class="alert alert-warning">
+                    <p class="mb-0">Please <a href="{% url 'login' %}">login</a> to purchase this token.</p>
+                </div>
+            {% endif %}
+        {% else %}
+            <div class="alert alert-danger">
+                <p class="mb-0">This token is no longer available for purchase.</p>
+            </div>
+        {% endif %}
+        
+        <hr>
+        <h4>Token Details</h4>
+        <table class="table">
+            <tbody>
+                <tr>
+                    <th>Token ID</th>
+                    <td>#{{ token.id }}</td>
+                </tr>
+                <tr>
+                    <th>Creator</th>
+                    <td>{{ token.seller.username }}</td>
+                </tr>
+                <tr>
+                    <th>Created</th>
+                    <td>{{ token.created_at }}</td>
+                </tr>
+                <tr>
+                    <th>Category</th>
+                    <td>{{ token.get_category_display }}</td>
+                </tr>
+                <tr>
+                    <th>Status</th>
+                    <td>{% if token.is_available %}<span class="text-success">Available</span>{% else %}<span class="text-danger">Sold</span>{% endif %}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

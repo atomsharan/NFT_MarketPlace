@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block title %}Transaction History - NFC Marketplace{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1>Transaction History</h1>
+        <hr>
+    </div>
+</div>
+
+<ul class="nav nav-tabs mb-4" id="transactionTab" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="purchases-tab" data-bs-toggle="tab" data-bs-target="#purchases" type="button" role="tab">My Purchases</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="sales-tab" data-bs-toggle="tab" data-bs-target="#sales" type="button" role="tab">My Sales</button>
+    </li>
+</ul>
+
+<div class="tab-content" id="transactionTabContent">
+    <!-- Purchases -->
+    <div class="tab-pane fade show active" id="purchases" role="tabpanel" aria-labelledby="purchases-tab">
+        {% if purchases %}
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Token</th>
+                            <th>Seller</th>
+                            <th>Price</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for transaction in purchases %}
+                        <tr>
+                            <td>{{ transaction.token.name }}</td>
+                            <td>{{ transaction.seller.username }}</td>
+                            <td>${{ transaction.price }}</td>
+                            <td>{{ transaction.timestamp|date:"M d, Y H:i" }}</td>
+                            <td>
+                                {% if transaction.status == 'completed' %}
+                                    <span class="badge bg-success">Completed</span>
+                                {% elif transaction.status == 'pending' %}
+                                    <span class="badge bg-warning">Pending</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Failed</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="{% url 'token_detail' transaction.token.pk %}" class="btn btn-sm btn-primary">View Token</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                <p>You haven't made any purchases yet.</p>
+                <a href="{% url 'token_list' %}" class="btn btn-primary">Browse Marketplace</a>
+            </div>
+        {% endif %}
+    </div>
+    
+    <!-- Sales -->
+    <div class="tab-pane fade" id="sales" role="tabpanel" aria-labelledby="sales-tab">
+        {% if sales %}
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Token</th>
+                            <th>Buyer</th>
+                            <th>Price</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for transaction in sales %}
+                        <tr>
+                            <td>{{ transaction.token.name }}</td>
+                            <td>{{ transaction.buyer.username }}</td>
+                            <td>${{ transaction.price }}</td>
+                            <td>{{ transaction.timestamp|date:"M d, Y H:i" }}</td>
+                            <td>
+                                {% if transaction.status == 'completed' %}
+                                    <span class="badge bg-success">Completed</span>
+                                {% elif transaction.status == 'pending' %}
+                                    <span class="badge bg-warning">Pending</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Failed</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="{% url 'token_detail' transaction.token.pk %}" class="btn btn-sm btn-primary">View Token</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                <p>You haven't sold any tokens yet.</p>
+                <a href="{% url 'token_create' %}" class="btn btn-primary">Create Token</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

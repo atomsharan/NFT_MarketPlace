@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block title %}My Tokens - NFC Marketplace{% endblock %}
+
+{% block content %}
+<ul class="nav nav-tabs mb-4" id="myTokensTab" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="purchased-tab" data-bs-toggle="tab" data-bs-target="#purchased" type="button" role="tab">Purchased Tokens</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="selling-tab" data-bs-toggle="tab" data-bs-target="#selling" type="button" role="tab">Tokens For Sale</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="sold-tab" data-bs-toggle="tab" data-bs-target="#sold" type="button" role="tab">Sold Tokens</button>
+    </li>
+</ul>
+
+<div class="tab-content" id="myTokensTabContent">
+    <!-- Purchased Tokens -->
+    <div class="tab-pane fade show active" id="purchased" role="tabpanel" aria-labelledby="purchased-tab">
+        {% if purchased_tokens %}
+            <div class="row">
+                {% for token in purchased_tokens %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 token-card">
+                        <img src="{{ token.image.url }}" class="card-img-top" alt="{{ token.name }}">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ token.name }}</h5>
+                            <p class="card-text text-truncate">{{ token.description }}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-info">{{ token.get_category_display }}</span>
+                                <h6 class="mb-0">${{ token.price }}</h6>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">Purchased from {{ token.seller.username }}</small>
+                                <a href="{% url 'token_detail' token.pk %}" class="btn btn-primary btn-sm">View</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                <p>You haven't purchased any tokens yet.</p>
+                <a href="{% url 'token_list' %}" class="btn btn-primary">Browse Marketplace</a>
+            </div>
+        {% endif %}
+    </div>
+    
+    <!-- Tokens For Sale -->
+    <div class="tab-pane fade" id="selling" role="tabpanel" aria-labelledby="selling-tab">
+        {% if selling_tokens %}
+            <div class="row">
+                {% for token in selling_tokens %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 token-card">
+                        <img src="{{ token.image.url }}" class="card-img-top" alt="{{ token.name }}">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ token.name }}</h5>
+                            <p class="card-text text-truncate">{{ token.description }}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-info">{{ token.get_category_display }}</span>
+                                <h6 class="mb-0">${{ token.price }}</h6>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-success">For Sale</small>
+                                <a href="{% url 'token_detail' token.pk %}" class="btn btn-primary btn-sm">View</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                <p>You don't have any tokens for sale.</p>
+                <a href="{% url 'token_create' %}" class="btn btn-primary">Create Token</a>
+            </div>
+        {% endif %}
+    </div>
+    
+    <!-- Sold Tokens -->
+    <div class="tab-pane fade" id="sold" role="tabpanel" aria-labelledby="sold-tab">
+        {% if sold_tokens %}
+            <div class="row">
+                {% for token in sold_tokens %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 token-card">
+                        <img src="{{ token.image.url }}" class="card-img-top" alt="{{ token.name }}">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ token.name }}</h5>
+                            <p class="card-text text-truncate">{{ token.description }}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-info">{{ token.get_category_display }}</span>
+                                <h6 class="mb-0">${{ token.price }}</h6>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-danger">Sold</small>
+                                <a href="{% url 'token_detail' token.pk %}" class="btn btn-primary btn-sm">View</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                <p>You haven't sold any tokens yet.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <h1 class="display-4 fw-bold">Welcome to NFT Market</h1>
+            <p class="lead">Buy, sell, and trade unique NFT tokens securely on our platform.</p>
+            <p class="mb-4">Join our growing community of collectors and creators today.</p>
+            <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                <a href="{% url 'token_list' %}" class="btn btn-primary btn-lg px-4 me-md-2">Browse Marketplace</a>
+                {% if not user.is_authenticated %}
+                <a href="{% url 'signup' %}" class="btn btn-outline-secondary btn-lg px-4">Sign Up</a>
+                {% else %}
+                <a href="{% url 'token_create' %}" class="btn btn-outline-secondary btn-lg px-4">Create Token</a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-md-6">
+            <img src="https://nftcrypto.io/wp-content/uploads/2023/10/2023-10-06-09_41_52-Window.png" class="img-fluid rounded-3" alt="NFC Tokens">
+        </div>
+    </div>
+
+    <hr class="my-5">
+
+    <div class="row g-4 py-5">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <h3 class="card-title">Buy</h3>
+                    <p class="card-text">Discover unique NFT tokens from creators worldwide. Find digital art, collectibles, and more.</p>
+                    <a href="{% url 'token_list' %}" class="btn btn-primary">Start Shopping</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <h3 class="card-title">Sell</h3>
+                    <p class="card-text">Create and list your own NFT tokens. Reach a global audience of collectors.</p>
+                    <a href="{% url 'token_create' %}" class="btn btn-primary">Start Selling</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <h3 class="card-title">Trade</h3>
+                    <p class="card-text">Manage your collection and trade with other enthusiasts securely and easily.</p>
+                    <a href="{% url 'my_tokens' %}" class="btn btn-primary">My Collection</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Purchase {{ token.name }} - NFC Marketplace{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Confirm Purchase</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <img src="{{ token.image.url }}" class="img-fluid rounded" alt="{{ token.name }}">
+                    </div>
+                    <div class="col-md-8">
+                        <h3>{{ token.name }}</h3>
+                        <p>{{ token.description|truncatewords:50 }}</p>
+                        <p><strong>Price:</strong> ${{ token.price }}</p>
+                        <p><strong>Seller:</strong> {{ token.seller.username }}</p>
+                        <p><strong>Your wallet balance:</strong> ${{ user.profile.wallet_balance }}</p>
+                        
+                        {% if user.profile.wallet_balance >= token.price %}
+                            <div class="alert alert-info">
+                                <p>After this purchase, your wallet balance will be ${{ user.profile.wallet_balance|add:"-"|add:token.price }}</p>
+                            </div>
+                            <form method="post">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-success">Confirm Purchase</button>
+                                <a href="{% url 'token_detail' token.pk %}" class="btn btn-outline-secondary">Cancel</a>
+                            </form>
+                        {% else %}
+                            <div class="alert alert-danger">
+                                <p>You don't have enough funds to purchase this token.</p>
+                                <p>Please <a href="{% url 'wallet' %}">add funds to your wallet</a> before continuing.</p>
+                            </div>
+                            <a href="{% url 'wallet' %}" class="btn btn-primary">Add Funds</a>
+                            <a href="{% url 'token_detail' token.pk %}" class="btn btn-outline-secondary">Back to Token</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
